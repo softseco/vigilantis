@@ -6,7 +6,7 @@ Token-2022 **v11.1.0**, built from the official source and loaded by `anchor tes
 validator's bundled Token-2022 (see `[[test.genesis]]` in `Anchor.toml`).
 
 `tests/confidential.ts` makes real confidential transfers with `@solana-program/token-2022` 0.19
-(through `@softseco/confidential-transfers`). The Token-2022 that ships inside
+(through `@softseco/arcantis`). The Token-2022 that ships inside
 `solana-test-validator` is older and rejects that client's confidential `Deposit` with
 `InvalidInstructionData`, so the tests need a program that matches the client.
 
