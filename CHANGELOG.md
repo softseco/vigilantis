@@ -34,6 +34,13 @@ DefaultAccountState extension at mint creation. The on-chain program does not ch
   the case file. `seize`, `seizure close` and `forfeit` still need a case, which the program
   requires, and the error now points to `case-ref --new`. The usage lines show `--case-ref <hex>`;
   `--case <id>` with the salt still works.
+- **Tests:** the confidential suites (`tests/confidential.ts`, `tests/costs.ts`) use
+  `@softseco/arcantis` instead of `@softseco/confidential-transfers`, which is no longer developed.
+  They send through proof accounts (`singleTransaction: false`), so Token-2022's Transfer runs in
+  a transaction of its own and the cost table measures the same transaction as before.
+- **Dependencies:** serde_json 1.0.157 in `Cargo.lock` and `tests-fuzz/Cargo.lock`
+  (RUSTSEC-2026-0649, -0650, -0659). `cargo audit` ignores RUSTSEC-2026-0620 (curve25519-dalek's
+  AVX-512 backend), with the reason in `.cargo/audit.toml`.
 
 ## [1.0.0-rc.2] - 2026-11-05
 
