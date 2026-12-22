@@ -21,7 +21,7 @@ import {
   deriveAuditorElgamalKeypair,
   getAuditorElgamalPubkey,
   transfer,
-} from "@softseco/confidential-transfers";
+} from "@softseco/arcantis";
 import { getCreateAccountInstruction } from "@solana-program/system";
 import {
   TOKEN_2022_PROGRAM_ADDRESS,
@@ -339,6 +339,8 @@ describe("vigilantis — what the hook costs a transfer", function () {
       destinationOwner: bob.address,
       amount: 100n,
       auditorElgamalPubkey,
+      // Proof accounts, as before Arcantis 1.0: the Transfer runs in a transaction of its own.
+      singleTransaction: false,
     });
     let found: Measurement | undefined;
     for (const signature of signatures) {

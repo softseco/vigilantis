@@ -8,7 +8,7 @@
 // The validator must be Agave 4.x (older ones reject today's ZK proofs) and needs a Token-2022 build
 // that matches @solana-program/token-2022 (see tests/fixtures/README.md), which Anchor.toml loads
 // for `anchor test`. The SDK used for the confidential side is the published
-// @softseco/confidential-transfers.
+// @softseco/arcantis.
 import * as anchor from "@coral-xyz/anchor";
 import { Program } from "@coral-xyz/anchor";
 import {
@@ -20,7 +20,7 @@ import {
   deriveAuditorElgamalKeypair,
   getAuditorElgamalPubkey,
   transfer,
-} from "@softseco/confidential-transfers";
+} from "@softseco/arcantis";
 import { getCreateAccountInstruction } from "@solana-program/system";
 import {
   TOKEN_2022_PROGRAM_ADDRESS,
@@ -146,6 +146,8 @@ describe("vigilantis — real confidential transfers", function () {
     role: null,
   });
 
+  // With proof accounts (`singleTransaction: false`), as before Arcantis 1.0: Token-2022's Transfer
+  // then runs in a transaction of its own, which these tests read through web3.js (v0 at most).
   const confidentialTransfer = (from: KeyPairSigner, to: KeyPairSigner, amount: bigint) =>
     transfer({
       rpc,
@@ -156,6 +158,7 @@ describe("vigilantis — real confidential transfers", function () {
       destinationOwner: to.address,
       amount,
       auditorElgamalPubkey,
+      singleTransaction: false,
     });
 
   /**
